@@ -1,6 +1,7 @@
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import Recommendations from "@/components/Recommendations";
 import { TrendingUp, TrendingDown, Wallet, CreditCard, PiggyBank, AlertCircle } from "lucide-react";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
@@ -145,6 +146,9 @@ export default function Dashboard() {
           description={`${summary.debtCount} dette(s) active(s)`}
         />
       </div>
+
+      {/* Recommendations */}
+      <Recommendations />
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

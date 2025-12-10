@@ -70,3 +70,13 @@
 - [x] Importer toutes les dépenses fixes et variables
 - [x] Importer tous les plans de paiement et dettes
 - [x] Vérifier que toutes les données sont correctement enregistrées
+
+## Système de Recommandations Intelligentes
+- [x] Créer un composant d'alertes et recommandations
+- [x] Détecter les dettes "À vérifier" et suggérer de contacter les créanciers
+- [x] Suggérer d'activer une stratégie de remboursement si aucune n'est active
+- [x] Alerter sur les objectifs d'économies non atteints
+- [x] Afficher les échéances de paiement à venir (7 jours)
+- [x] Suggérer des actions prioritaires basées sur la situation financière
+- [x] Intégrer les recommandations dans le tableau de bord
+- [x] Ajouter des badges de notification sur les sections concernées
