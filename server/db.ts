@@ -121,7 +121,28 @@ export async function deleteCategory(id: number, userId: number) {
 export async function getUserIncomes(userId: number) {
   const db = await getDb();
   if (!db) return [];
-  return db.select().from(incomes).where(eq(incomes.userId, userId)).orderBy(desc(incomes.createdAt));
+  const results = await db
+    .select({
+      id: incomes.id,
+      userId: incomes.userId,
+      categoryId: incomes.categoryId,
+      name: incomes.name,
+      amount: incomes.amount,
+      frequency: incomes.frequency,
+      monthsPerYear: incomes.monthsPerYear,
+      isFixed: incomes.isFixed,
+      startDate: incomes.startDate,
+      endDate: incomes.endDate,
+      notes: incomes.notes,
+      createdAt: incomes.createdAt,
+      updatedAt: incomes.updatedAt,
+      category: categories,
+    })
+    .from(incomes)
+    .leftJoin(categories, eq(incomes.categoryId, categories.id))
+    .where(eq(incomes.userId, userId))
+    .orderBy(desc(incomes.createdAt));
+  return results;
 }
 
 export async function createIncome(income: InsertIncome) {
@@ -147,7 +168,28 @@ export async function deleteIncome(id: number, userId: number) {
 export async function getUserExpenses(userId: number) {
   const db = await getDb();
   if (!db) return [];
-  return db.select().from(expenses).where(eq(expenses.userId, userId)).orderBy(desc(expenses.createdAt));
+  const results = await db
+    .select({
+      id: expenses.id,
+      userId: expenses.userId,
+      categoryId: expenses.categoryId,
+      name: expenses.name,
+      amount: expenses.amount,
+      targetAmount: expenses.targetAmount,
+      frequency: expenses.frequency,
+      isFixed: expenses.isFixed,
+      startDate: expenses.startDate,
+      endDate: expenses.endDate,
+      notes: expenses.notes,
+      createdAt: expenses.createdAt,
+      updatedAt: expenses.updatedAt,
+      category: categories,
+    })
+    .from(expenses)
+    .leftJoin(categories, eq(expenses.categoryId, categories.id))
+    .where(eq(expenses.userId, userId))
+    .orderBy(desc(expenses.createdAt));
+  return results;
 }
 
 export async function createExpense(expense: InsertExpense) {

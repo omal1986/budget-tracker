@@ -307,6 +307,7 @@ export default function Expenses() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Nom</TableHead>
+                  <TableHead>Catégorie</TableHead>
                   <TableHead>Montant</TableHead>
                   <TableHead>Objectif</TableHead>
                   <TableHead>Progrès</TableHead>
@@ -323,6 +324,20 @@ export default function Expenses() {
                   return (
                     <TableRow key={expense.id}>
                       <TableCell className="font-medium">{expense.name}</TableCell>
+                      <TableCell>
+                        {expense.category && (
+                          <Badge 
+                            style={{ 
+                              backgroundColor: expense.category.color + '20',
+                              color: expense.category.color,
+                              borderColor: expense.category.color
+                            }}
+                            className="border"
+                          >
+                            {expense.category.icon} {expense.category.name}
+                          </Badge>
+                        )}
+                      </TableCell>
                       <TableCell className="text-destructive font-semibold">
                         {formatCurrency(expense.amount)}
                       </TableCell>

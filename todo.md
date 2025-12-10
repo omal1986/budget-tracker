@@ -80,3 +80,10 @@
 - [x] Suggérer des actions prioritaires basées sur la situation financière
 - [x] Intégrer les recommandations dans le tableau de bord
 - [x] Ajouter des badges de notification sur les sections concernées
+
+## Catégories Personnalisées Basées sur les Données
+- [x] Analyser les entrées et dépenses pour identifier les catégories
+- [x] Créer les catégories avec codes couleur
+- [x] Assigner les catégories aux entrées existantes
+- [x] Assigner les catégories aux dépenses existantes
+- [x] Mettre à jour l'interface pour afficher les catégories avec couleurs

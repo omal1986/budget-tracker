@@ -270,6 +270,7 @@ export default function Incomes() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Nom</TableHead>
+                  <TableHead>Catégorie</TableHead>
                   <TableHead>Montant</TableHead>
                   <TableHead>Fréquence</TableHead>
                   <TableHead>Type</TableHead>
@@ -280,6 +281,20 @@ export default function Incomes() {
                 {incomes.map((income) => (
                   <TableRow key={income.id}>
                     <TableCell className="font-medium">{income.name}</TableCell>
+                    <TableCell>
+                      {income.category && (
+                        <Badge 
+                          style={{ 
+                            backgroundColor: income.category.color + '20',
+                            color: income.category.color,
+                            borderColor: income.category.color
+                          }}
+                          className="border"
+                        >
+                          {income.category.icon} {income.category.name}
+                        </Badge>
+                      )}
+                    </TableCell>
                     <TableCell className="text-accent font-semibold">
                       {formatCurrency(income.amount)}
                     </TableCell>
