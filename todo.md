@@ -1,0 +1,65 @@
+# Budget Tracker - Liste des Fonctionnalités
+
+## Architecture et Base de Données
+- [x] Schéma de base de données pour entrées (fixes et variables)
+- [x] Schéma de base de données pour dépenses (fixes et variables)
+- [x] Schéma de base de données pour dettes et plans de paiement
+- [x] Schéma de base de données pour catégories personnalisables
+- [x] Schéma de base de données pour historique des paiements
+
+## Tableau de Bord Principal
+- [x] Affichage du solde actuel
+- [x] Affichage des entrées mensuelles totales
+- [x] Affichage des dépenses totales
+- [x] Projection annuelle
+- [x] Graphiques visuels (circulaires, linéaires, barres)
+
+## Gestion des Entrées
+- [x] Gestion des entrées fixes (salaire, allocations, défraiements)
+- [x] Gestion des entrées variables
+- [x] Catégorisation des entrées
+- [x] Suivi mensuel et annuel des entrées
+
+## Gestion des Dépenses
+- [x] Gestion des dépenses fixes (loyer, charges, assurances, transport)
+- [x] Gestion des dépenses variables (nourriture, mobilité, loisirs)
+- [x] Définition d'objectifs de réduction
+- [x] Suivi des économies réalisées
+
+## Module de Gestion des Dettes
+- [x] Liste complète des dettes (plans de paiement, dettes personnelles, cotisations)
+- [x] Affichage montant total, montant restant, mensualités
+- [x] Dates d'échéance et alertes
+- [x] Statut des plans (en cours, clôturé, à vérifier)
+- [x] Historique des paiements
+
+## Stratégies de Remboursement
+- [x] Stratégie Avalanche (taux d'intérêt élevé en premier)
+- [x] Stratégie Boule de Neige (petit montant en premier)
+- [x] Stratégie Personnalisée
+- [x] Simulation et projection des remboursements
+
+## Calculateur d'Économies
+- [x] Comparaison dépenses actuelles vs objectifs
+- [x] Affichage des économies réalisées
+- [x] Suggestions d'optimisation
+
+## Visualisations Graphiques
+- [x] Graphiques circulaires pour répartition des dépenses
+- [x] Graphiques linéaires pour évolution mensuelle
+- [x] Graphiques en barres pour comparaison entrées/sorties
+
+## Catégories Personnalisables
+- [x] Système de catégories pour entrées
+- [x] Système de catégories pour sorties
+- [x] Codes couleur pour identification rapide
+
+## Export de Données
+- [x] Export CSV
+- [x] Export PDF
+
+## Interface et Design
+- [x] Style élégant et professionnel
+- [x] Navigation intuitive avec DashboardLayout
+- [x] Responsive design
+- [x] Thème cohérent avec couleurs professionnelles
