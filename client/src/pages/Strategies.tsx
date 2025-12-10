@@ -105,33 +105,50 @@ export default function Strategies() {
 
       {/* Active Strategy */}
       {activeStrategy && (
-        <Card className="border-primary">
+        <Card className="border-2 border-primary bg-primary/5">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-primary" />
+                  <Zap className="w-6 h-6 text-primary" />
                   Stratégie Active
                 </CardTitle>
-                <CardDescription>{activeStrategy.name}</CardDescription>
+                <CardDescription className="text-base mt-1">{activeStrategy.name}</CardDescription>
               </div>
-              <Badge>Active</Badge>
+              <Badge className="bg-primary text-primary-foreground px-3 py-1 text-sm">Activée</Badge>
             </div>
           </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <p className="text-sm text-muted-foreground">Type</p>
-                <p className="text-lg font-semibold">
-                  {activeStrategy.type === "avalanche" ? "Avalanche (Taux élevé)" :
-                   activeStrategy.type === "snowball" ? "Boule de Neige (Petit montant)" :
-                   "Personnalisée"}
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-card p-4 rounded-lg border">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide">Type de Stratégie</p>
+                <p className="text-lg font-semibold mt-1">
+                  {activeStrategy.type === "avalanche" ? "📉 Avalanche" :
+                   activeStrategy.type === "snowball" ? "⚽ Boule de Neige" :
+                   "🎯 Personnalisée"}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {activeStrategy.type === "avalanche" ? "Taux d'intérêt élevé en premier" :
+                   activeStrategy.type === "snowball" ? "Petit montant en premier" :
+                   "Priorités personnalisées"}
                 </p>
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Budget Mensuel</p>
-                <p className="text-lg font-semibold text-primary">
+              <div className="bg-card p-4 rounded-lg border">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide">Budget Mensuel</p>
+                <p className="text-2xl font-bold text-primary mt-1">
                   {formatCurrency(activeStrategy.monthlyBudget)}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Alloué au remboursement
+                </p>
+              </div>
+              <div className="bg-card p-4 rounded-lg border">
+                <p className="text-xs text-muted-foreground uppercase tracking-wide">Statut</p>
+                <p className="text-lg font-semibold text-accent mt-1">
+                  ✅ En cours
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Suivez votre progression ci-dessous
                 </p>
               </div>
             </div>
@@ -264,10 +281,11 @@ export default function Strategies() {
                     <Line 
                       type="monotone" 
                       dataKey="total" 
-                      stroke="hsl(var(--primary))" 
-                      strokeWidth={2}
+                      stroke="hsl(var(--chart-1))" 
+                      strokeWidth={3}
                       name="Dette Totale"
-                      dot={false}
+                      dot={{ fill: "hsl(var(--chart-1))", r: 4 }}
+                      activeDot={{ r: 6 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>

@@ -86,11 +86,11 @@ export default function Dashboard() {
   const balance = summary.balance;
   const balanceTrend = balance > 0 ? "up" : balance < 0 ? "down" : "neutral";
 
-  // Data for charts
+  // Data for charts avec couleurs distinctes
   const monthlyData = [
-    { name: "Entrées", value: summary.monthlyIncome, fill: "hsl(var(--chart-1))" },
-    { name: "Dépenses", value: summary.monthlyExpenses, fill: "hsl(var(--chart-5))" },
-    { name: "Dettes", value: summary.monthlyDebtPayments, fill: "hsl(var(--chart-4))" },
+    { name: "Entrées", value: summary.monthlyIncome, fill: "hsl(var(--chart-2))" }, // Vert
+    { name: "Dépenses", value: summary.monthlyExpenses, fill: "hsl(var(--chart-5))" }, // Rouge
+    { name: "Dettes", value: summary.monthlyDebtPayments, fill: "hsl(var(--chart-4))" }, // Orange
   ];
 
   const comparisonData = [

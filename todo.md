@@ -111,3 +111,10 @@
 - [x] Revoir les tableaux avec style épuré
 - [x] Améliorer les badges de catégories avec couleurs pastel
 - [x] Harmoniser tous les composants avec le nouveau style
+
+## Corrections Graphiques et Stratégies
+- [x] Corriger les couleurs des graphiques (camembert, barres, lignes)
+- [x] Ajouter des couleurs distinctes pour chaque section des graphiques
+- [x] Afficher visuellement la stratégie active sur la page Stratégies
+- [x] Montrer le rendu détaillé de la stratégie sélectionnée
+- [x] Ajouter un indicateur visuel "Stratégie Active" sur la carte concernée
