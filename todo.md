@@ -87,3 +87,27 @@
 - [x] Assigner les catégories aux entrées existantes
 - [x] Assigner les catégories aux dépenses existantes
 - [x] Mettre à jour l'interface pour afficher les catégories avec couleurs
+
+## Système Budget Prévisionnel vs Réel
+- [ ] Créer le schéma de base de données pour les transactions réelles mensuelles
+- [ ] Créer le schéma pour les budgets mensuels prévisionnels
+- [ ] Interface de saisie des dépenses réelles par catégorie
+- [ ] Interface de saisie des revenus réels mensuels
+- [ ] Tableau de bord comparatif Budget vs Réel
+- [ ] Graphiques d'écarts par catégorie
+- [ ] Analyse automatique des dépassements budgétaires
+- [ ] Identification des catégories où l'argent est perdu
+- [ ] Recommandations personnalisées basées sur les écarts
+- [ ] Historique mensuel des budgets et réalisations
+- [ ] Import manuel de transactions (CSV)
+- [ ] Documentation sur la sécurité de la connexion bancaire
+
+## Refonte du Design Épuré et Sobre
+- [x] Analyser la référence et définir la nouvelle palette de couleurs
+- [x] Mettre à jour les variables CSS avec fond gris-bleu clair
+- [x] Remplacer les couleurs noir/rouge par des tons doux et professionnels
+- [x] Revoir le design des cartes statistiques (ombres douces, espacement)
+- [x] Améliorer les graphiques avec couleurs harmonieuses
+- [x] Revoir les tableaux avec style épuré
+- [x] Améliorer les badges de catégories avec couleurs pastel
+- [x] Harmoniser tous les composants avec le nouveau style

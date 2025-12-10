@@ -29,24 +29,24 @@ function StatCard({
     <div className="stat-card">
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="stat-label">{title}</p>
-          <div className="flex items-baseline gap-2 mt-2">
+          <p className="stat-label text-xs">{title}</p>
+          <div className="flex items-baseline gap-2 mt-3">
             <p className={`stat-value ${
               trend === "up" ? "amount-positive" : 
               trend === "down" ? "amount-negative" : 
-              ""
+              "text-foreground"
             }`}>
               {value}
             </p>
-            {trend === "up" && <TrendingUp className="w-5 h-5 text-accent" />}
-            {trend === "down" && <TrendingDown className="w-5 h-5 text-destructive" />}
+            {trend === "up" && <TrendingUp className="w-4 h-4 text-accent" />}
+            {trend === "down" && <TrendingDown className="w-4 h-4 text-destructive" />}
           </div>
           {description && (
-            <p className="text-xs text-muted-foreground mt-1">{description}</p>
+            <p className="text-xs text-muted-foreground mt-2">{description}</p>
           )}
         </div>
-        <div className="p-3 bg-primary/10 rounded-lg">
-          <Icon className="w-6 h-6 text-primary" />
+        <div className="p-2.5 bg-primary/8 rounded-xl">
+          <Icon className="w-5 h-5 text-primary" />
         </div>
       </div>
     </div>
