@@ -63,3 +63,10 @@
 - [x] Navigation intuitive avec DashboardLayout
 - [x] Responsive design
 - [x] Thème cohérent avec couleurs professionnelles
+
+## Import des Données Utilisateur
+- [x] Créer un script d'import des données réelles
+- [x] Importer toutes les entrées (salaire, allocations, défraiements)
+- [x] Importer toutes les dépenses fixes et variables
+- [x] Importer tous les plans de paiement et dettes
+- [x] Vérifier que toutes les données sont correctement enregistrées
