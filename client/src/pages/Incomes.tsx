@@ -14,6 +14,7 @@ import { Plus, Pencil, Trash2, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import ViewSwitcher, { ViewMode } from "@/components/ViewSwitcher";
+import FilterBar from "@/components/FilterBar";
 
 function formatCurrency(cents: number): string {
   return new Intl.NumberFormat('fr-FR', {
@@ -26,8 +27,12 @@ export default function Incomes() {
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingIncome, setEditingIncome] = useState<any>(null);
+  const [searchValue, setSearchValue] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [typeFilter, setTypeFilter] = useState("all");
   
   const { data: incomes, isLoading } = trpc.incomes.list.useQuery();
+  const { data: categories } = trpc.categories.list.useQuery();
   const utils = trpc.useUtils();
   
   const createMutation = trpc.incomes.create.useMutation({
@@ -98,11 +103,29 @@ export default function Incomes() {
     }
   };
 
-  const totalMonthly = incomes?.reduce((sum, income) => {
+  // Filtrage des entrées
+  const filteredIncomes = incomes?.filter(income => {
+    // Filtre par recherche
+    if (searchValue && !income.name.toLowerCase().includes(searchValue.toLowerCase())) {
+      return false;
+    }
+    // Filtre par catégorie
+    if (categoryFilter !== "all" && income.categoryId?.toString() !== categoryFilter) {
+      return false;
+    }
+    // Filtre par type
+    if (typeFilter !== "all") {
+      if (typeFilter === "fixed" && !income.isFixed) return false;
+      if (typeFilter === "variable" && income.isFixed) return false;
+    }
+    return true;
+  }) || [];
+
+  const totalMonthly = filteredIncomes.reduce((sum, income) => {
     if (income.frequency === "monthly") return sum + income.amount;
     if (income.frequency === "annual") return sum + (income.amount / 12);
     return sum;
-  }, 0) || 0;
+  }, 0);
 
   return (
     <div className="space-y-6">
@@ -250,15 +273,30 @@ export default function Incomes() {
           <p className="text-sm text-muted-foreground mt-2">
             Projection annuelle: {formatCurrency(totalMonthly * 12)}
           </p>
+          <p className="text-xs text-muted-foreground mt-1">
+            {filteredIncomes.length} sur {incomes?.length || 0} entrée(s) affichée(s)
+          </p>
         </CardContent>
       </Card>
+
+      {/* Filters */}
+      <FilterBar
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
+        categoryFilter={categoryFilter}
+        onCategoryFilterChange={setCategoryFilter}
+        typeFilter={typeFilter}
+        onTypeFilterChange={setTypeFilter}
+        categories={categories?.filter(c => c.type === "income")}
+        showTypeFilter={true}
+      />
 
       {/* Incomes Display */}
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[1, 2, 3].map((i) => <Skeleton key={i} className="h-32" />)}
         </div>
-      ) : !incomes || incomes.length === 0 ? (
+      ) : !filteredIncomes || filteredIncomes.length === 0 ? (
         <Card>
           <CardContent className="text-center py-12 text-muted-foreground">
             Aucune entrée enregistrée. Commencez par ajouter vos sources de revenus.
@@ -268,7 +306,7 @@ export default function Incomes() {
         <>
           {viewMode === "grid" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {incomes.map((income) => (
+              {filteredIncomes.map((income) => (
                 <Card key={income.id}>
                   <CardHeader>
                     <div className="flex items-start justify-between">
@@ -333,7 +371,7 @@ export default function Incomes() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {incomes.map((income) => (
+                {filteredIncomes.map((income) => (
                   <TableRow key={income.id}>
                     <TableCell className="font-medium">{income.name}</TableCell>
                     <TableCell>

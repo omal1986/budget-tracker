@@ -123,15 +123,8 @@ export default function Dashboard() {
         </p>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard
-          title="Solde Mensuel"
-          value={formatCurrency(balance)}
-          icon={Wallet}
-          trend={balanceTrend}
-          description="Après toutes les dépenses"
-        />
+      {/* Stats Cards - Vue Claire des Flux */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         <StatCard
           title="Entrées Mensuelles"
           value={formatCurrency(summary.monthlyIncome)}
@@ -142,12 +135,26 @@ export default function Dashboard() {
         <StatCard
           title="Dépenses Mensuelles"
           value={formatCurrency(summary.monthlyExpenses)}
-          icon={CreditCard}
+          icon={TrendingDown}
           trend="down"
           description={`${summary.expenseCount} poste(s) de dépenses`}
         />
         <StatCard
-          title="Dettes Totales"
+          title="Remboursements Dettes"
+          value={formatCurrency(summary.monthlyDebtPayments)}
+          icon={CreditCard}
+          trend="down"
+          description={`${summary.debtCount} dette(s) active(s)`}
+        />
+        <StatCard
+          title="Solde Disponible Réel"
+          value={formatCurrency(balance - summary.monthlyDebtPayments)}
+          icon={Wallet}
+          trend={balance - summary.monthlyDebtPayments > 0 ? "up" : "down"}
+          description="Après tout (entrées - dépenses - dettes)"
+        />
+        <StatCard
+          title="Dettes Totales Restantes"
           value={formatCurrency(summary.totalDebt)}
           icon={PiggyBank}
           description={`${summary.debtCount} dette(s) active(s)`}

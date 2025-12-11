@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import ViewSwitcher, { ViewMode } from "@/components/ViewSwitcher";
+import FilterBar from "@/components/FilterBar";
 
 function formatCurrency(cents: number): string {
   return new Intl.NumberFormat('fr-FR', {
@@ -27,8 +28,12 @@ export default function Expenses() {
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<any>(null);
+  const [searchValue, setSearchValue] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [typeFilter, setTypeFilter] = useState("all");
   
   const { data: expenses, isLoading } = trpc.expenses.list.useQuery();
+  const { data: categories } = trpc.categories.list.useQuery();
   const utils = trpc.useUtils();
   
   const createMutation = trpc.expenses.create.useMutation({
@@ -100,17 +105,35 @@ export default function Expenses() {
     }
   };
 
-  const totalMonthly = expenses?.reduce((sum, expense) => {
+  // Filtrage des dépenses
+  const filteredExpenses = expenses?.filter(expense => {
+    // Filtre par recherche
+    if (searchValue && !expense.name.toLowerCase().includes(searchValue.toLowerCase())) {
+      return false;
+    }
+    // Filtre par catégorie
+    if (categoryFilter !== "all" && expense.categoryId?.toString() !== categoryFilter) {
+      return false;
+    }
+    // Filtre par type
+    if (typeFilter !== "all") {
+      if (typeFilter === "fixed" && !expense.isFixed) return false;
+      if (typeFilter === "variable" && expense.isFixed) return false;
+    }
+    return true;
+  }) || [];
+
+  const totalMonthly = filteredExpenses.reduce((sum, expense) => {
     if (expense.frequency === "monthly") return sum + expense.amount;
     if (expense.frequency === "annual") return sum + (expense.amount / 12);
     return sum;
-  }, 0) || 0;
+  }, 0);
 
-  const totalTarget = expenses?.reduce((sum, expense) => {
+  const totalTarget = filteredExpenses.reduce((sum, expense) => {
     if (expense.targetAmount && expense.frequency === "monthly") return sum + expense.targetAmount;
     if (expense.targetAmount && expense.frequency === "annual") return sum + (expense.targetAmount / 12);
     return sum;
-  }, 0) || 0;
+  }, 0);
 
   const savingsPotential = totalMonthly - totalTarget;
 
@@ -258,6 +281,9 @@ export default function Expenses() {
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold text-destructive">{formatCurrency(totalMonthly)}</p>
+            <p className="text-xs text-muted-foreground mt-2">
+              {filteredExpenses.length} sur {expenses?.length || 0} dépense(s) affichée(s)
+            </p>
           </CardContent>
         </Card>
 
@@ -290,6 +316,18 @@ export default function Expenses() {
         </Card>
       </div>
 
+      {/* Filters */}
+      <FilterBar
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
+        categoryFilter={categoryFilter}
+        onCategoryFilterChange={setCategoryFilter}
+        typeFilter={typeFilter}
+        onTypeFilterChange={setTypeFilter}
+        categories={categories?.filter(c => c.type === "expense")}
+        showTypeFilter={true}
+      />
+
       {/* Expenses Table */}
       <Card>
         <CardHeader>
@@ -321,7 +359,7 @@ export default function Expenses() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {expenses.map((expense) => {
+                {filteredExpenses.map((expense) => {
                   const progress = expense.targetAmount 
                     ? ((expense.amount - expense.targetAmount) / expense.amount) * 100
                     : 0;

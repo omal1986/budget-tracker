@@ -142,3 +142,41 @@
 - [x] Prévisualisation avant import
 - [x] Correction manuelle des catégories si nécessaire
 - [x] Import dans les entrées ou dépenses selon le signe
+
+## Filtres Avancés pour Listes
+- [x] Ajouter filtre par catégorie dans Entrées
+- [x] Ajouter filtre par type (fixe/variable) dans Entrées
+- [ ] Ajouter filtre par période (mois/année) dans Entrées
+- [x] Ajouter filtre par catégorie dans Dépenses
+- [x] Ajouter filtre par type (fixe/variable) dans Dépenses
+- [ ] Ajouter filtre par période (mois/année) dans Dépenses
+- [x] Ajouter recherche par nom/description
+
+## Refonte Dashboard pour Vue Claire
+- [x] Section Entrées totales mensuelles détaillées
+- [x] Section Dépenses totales mensuelles détaillées
+- [x] Section Remboursements de dettes mensuels
+- [x] Calcul et affichage du Solde Disponible Réel (après tout)
+- [x] Graphique de flux de trésorerie (waterfall chart)
+- [x] Vue mensuelle vs annuelle
+
+## Simulateur d'Épargne pour Projets
+- [x] Interface pour créer des projets d'épargne
+- [x] Définir montant cible et date objectif
+- [x] Calculer épargne mensuelle nécessaire
+- [x] Afficher progression vers chaque projet
+- [x] Suggestions d'allocation du solde disponible
+
+## Calculateur d'Accélération de Remboursement
+- [x] Simuler remboursement accéléré avec budget supplémentaire
+- [x] Comparer scénarios (remboursement normal vs accéléré)
+- [x] Calculer économies d'intérêts
+- [x] Afficher nouvelle date de fin de remboursement
+- [x] Suggestions d'optimisation (quelle dette rembourser en priorité)
+
+## Budget de Remboursement Mensuel
+- [x] Interface pour définir le budget mensuel dédié aux remboursements
+- [x] Répartition intelligente du budget sur les dettes selon stratégie active
+- [x] Simulation d'impact (durée totale, économies d'intérêts)
+- [x] Ajustement dynamique avec curseur et impact en temps réel
+- [x] Affichage du plan de remboursement détaillé mois par mois

@@ -12,6 +12,8 @@ import Debts from "./pages/Debts";
 import Strategies from "./pages/Strategies";
 import Export from "./pages/Export";
 import ImportCSV from "./pages/ImportCSV";
+import SavingsSimulator from "./pages/SavingsSimulator";
+import DebtAccelerator from "./pages/DebtAccelerator";
 
 function Router() {
   return (
@@ -49,6 +51,16 @@ function Router() {
       <Route path="/import">
         <DashboardLayout>
           <ImportCSV />
+        </DashboardLayout>
+      </Route>
+      <Route path="/savings">
+        <DashboardLayout>
+          <SavingsSimulator />
+        </DashboardLayout>
+      </Route>
+      <Route path="/accelerator">
+        <DashboardLayout>
+          <DebtAccelerator />
         </DashboardLayout>
       </Route>
       <Route path="/404" component={NotFound} />

@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, TrendingUp, TrendingDown, CreditCard, Target, Download, Upload, Wallet } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, TrendingUp, TrendingDown, CreditCard, Target, Download, Upload, Wallet, PiggyBank, Zap } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -35,6 +35,8 @@ const menuItems = [
   { icon: Target, label: "Stratégies", path: "/strategies" },
   { icon: Download, label: "Export", path: "/export" },
   { icon: Upload, label: "Import CSV", path: "/import" },
+  { icon: PiggyBank, label: "Épargne Projets", path: "/savings" },
+  { icon: Zap, label: "Accélérateur Dette", path: "/accelerator" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
