@@ -281,10 +281,10 @@ export default function Strategies() {
                     <Line 
                       type="monotone" 
                       dataKey="total" 
-                      stroke="hsl(var(--chart-1))" 
+                      stroke="#3b82f6" 
                       strokeWidth={3}
                       name="Dette Totale"
-                      dot={{ fill: "hsl(var(--chart-1))", r: 4 }}
+                      dot={{ fill: "#3b82f6", r: 4 }}
                       activeDot={{ r: 6 }}
                     />
                   </LineChart>

@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Plus, Pencil, Trash2, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
+import ViewSwitcher, { ViewMode } from "@/components/ViewSwitcher";
 
 function formatCurrency(cents: number): string {
   return new Intl.NumberFormat('fr-FR', {
@@ -22,6 +23,7 @@ function formatCurrency(cents: number): string {
 }
 
 export default function Incomes() {
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingIncome, setEditingIncome] = useState<any>(null);
   
@@ -112,7 +114,9 @@ export default function Incomes() {
             Gérez vos sources de revenus fixes et variables
           </p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={(open) => {
+        <div className="flex items-center gap-4">
+          <ViewSwitcher currentView={viewMode} onViewChange={setViewMode} />
+          <Dialog open={isDialogOpen} onOpenChange={(open) => {
           setIsDialogOpen(open);
           if (!open) setEditingIncome(null);
         }}>
@@ -229,6 +233,7 @@ export default function Incomes() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {/* Summary Card */}
@@ -248,25 +253,75 @@ export default function Incomes() {
         </CardContent>
       </Card>
 
-      {/* Incomes Table */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Liste des Entrées</CardTitle>
-          <CardDescription>
-            {incomes?.length || 0} source(s) de revenus
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {isLoading ? (
-            <div className="space-y-2">
-              {[1, 2, 3].map((i) => <Skeleton key={i} className="h-12" />)}
+      {/* Incomes Display */}
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[1, 2, 3].map((i) => <Skeleton key={i} className="h-32" />)}
+        </div>
+      ) : !incomes || incomes.length === 0 ? (
+        <Card>
+          <CardContent className="text-center py-12 text-muted-foreground">
+            Aucune entrée enregistrée. Commencez par ajouter vos sources de revenus.
+          </CardContent>
+        </Card>
+      ) : (
+        <>
+          {viewMode === "grid" && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {incomes.map((income) => (
+                <Card key={income.id}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <CardTitle className="text-lg">{income.name}</CardTitle>
+                        {income.category && (
+                          <Badge 
+                            className="mt-2"
+                            style={{ 
+                              backgroundColor: income.category.color + '20',
+                              color: income.category.color,
+                              borderColor: income.category.color
+                            }}
+                          >
+                            {income.category.icon} {income.category.name}
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="flex gap-2">
+                        <Button variant="ghost" size="icon" onClick={() => handleEdit(income)}>
+                          <Pencil className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => handleDelete(income.id)}>
+                          <Trash2 className="w-4 h-4 text-destructive" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">Montant</span>
+                      <span className="text-lg font-bold text-accent">{formatCurrency(income.amount)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">Fréquence</span>
+                      <span className="text-sm font-medium">
+                        {income.frequency === "monthly" ? "Mensuel" : income.frequency === "annual" ? "Annuel" : "Ponctuel"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-sm text-muted-foreground">Type</span>
+                      <Badge variant={income.isFixed ? "default" : "secondary"}>
+                        {income.isFixed ? "Fixe" : "Variable"}
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
-          ) : !incomes || incomes.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
-              Aucune entrée enregistrée. Commencez par ajouter vos sources de revenus.
-            </div>
-          ) : (
-            <Table>
+          )}
+          {viewMode === "list" && (
+            <Card>
+              <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Nom</TableHead>
@@ -331,9 +386,10 @@ export default function Incomes() {
                 ))}
               </TableBody>
             </Table>
+            </Card>
           )}
-        </CardContent>
-      </Card>
+        </>
+      )}
     </div>
   );
 }

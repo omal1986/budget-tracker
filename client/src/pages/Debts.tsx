@@ -14,6 +14,8 @@ import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ViewSwitcher, { ViewMode } from "@/components/ViewSwitcher";
+import KanbanView from "@/components/KanbanView";
 
 function formatCurrency(cents: number): string {
   return new Intl.NumberFormat('fr-FR', {
@@ -28,6 +30,7 @@ function formatDate(date: Date | string | null): string {
 }
 
 export default function Debts() {
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
   const [isDebtDialogOpen, setIsDebtDialogOpen] = useState(false);
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
   const [editingDebt, setEditingDebt] = useState<any>(null);
@@ -246,7 +249,9 @@ export default function Debts() {
             Gérez vos dettes et plans de paiement
           </p>
         </div>
-        <Dialog open={isDebtDialogOpen} onOpenChange={(open) => {
+        <div className="flex items-center gap-4">
+          <ViewSwitcher currentView={viewMode} onViewChange={setViewMode} />
+          <Dialog open={isDebtDialogOpen} onOpenChange={(open) => {
           setIsDebtDialogOpen(open);
           if (!open) setEditingDebt(null);
         }}>
@@ -412,6 +417,7 @@ export default function Debts() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
 
         {/* Payment Dialog */}
         <Dialog open={isPaymentDialogOpen} onOpenChange={(open) => {
@@ -547,11 +553,101 @@ export default function Debts() {
               </CardContent>
             </Card>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {activeDebts.map((debt) => (
-                <DebtCard key={debt.id} debt={debt} />
-              ))}
-            </div>
+            <>
+              {viewMode === "grid" && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {activeDebts.map((debt) => (
+                    <DebtCard key={debt.id} debt={debt} />
+                  ))}
+                </div>
+              )}
+              {viewMode === "list" && (
+                <Card>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Dette</TableHead>
+                        <TableHead>Créancier</TableHead>
+                        <TableHead>Montant Initial</TableHead>
+                        <TableHead>Restant</TableHead>
+                        <TableHead>Mensualité</TableHead>
+                        <TableHead>Échéance</TableHead>
+                        <TableHead>Progression</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {activeDebts.map((debt) => {
+                        const progress = ((debt.initialAmount - debt.remainingAmount) / debt.initialAmount) * 100;
+                        return (
+                          <TableRow key={debt.id}>
+                            <TableCell className="font-medium">{debt.name}</TableCell>
+                            <TableCell>{debt.creditor || "-"}</TableCell>
+                            <TableCell>{formatCurrency(debt.initialAmount)}</TableCell>
+                            <TableCell className="text-destructive font-semibold">{formatCurrency(debt.remainingAmount)}</TableCell>
+                            <TableCell>{formatCurrency(debt.monthlyPayment)}</TableCell>
+                            <TableCell>{formatDate(debt.dueDate)}</TableCell>
+                            <TableCell>
+                              <div className="flex items-center gap-2">
+                                <Progress value={progress} className="h-2 w-20" />
+                                <span className="text-xs text-muted-foreground">{progress.toFixed(0)}%</span>
+                              </div>
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </Card>
+              )}
+              {viewMode === "kanban" && (
+                <KanbanView
+                  columns={[
+                    {
+                      id: "active",
+                      title: "💸 À Payer",
+                      items: activeDebts.filter(d => d.status === "active"),
+                      color: "#ef4444"
+                    },
+                    {
+                      id: "to_verify",
+                      title: "❓ À Vérifier",
+                      items: toVerifyDebts,
+                      color: "#f59e0b"
+                    },
+                    {
+                      id: "closed",
+                      title: "✅ Payé",
+                      items: closedDebts,
+                      color: "#10b981"
+                    }
+                  ]}
+                  onItemMove={(itemId, newStatus) => {
+                    updateDebtMutation.mutate({
+                      id: itemId,
+                      status: newStatus as any
+                    });
+                  }}
+                  renderCard={(debt) => (
+                    <Card className="cursor-move hover:shadow-md transition-shadow">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-base">{debt.name}</CardTitle>
+                        <CardDescription className="text-xs">{debt.creditor}</CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted-foreground">Restant</span>
+                          <span className="font-semibold text-destructive">{formatCurrency(debt.remainingAmount)}</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-muted-foreground">Mensualité</span>
+                          <span className="font-semibold">{formatCurrency(debt.monthlyPayment)}</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                />
+              )}
+            </>
           )}
         </TabsContent>
 
@@ -562,12 +658,18 @@ export default function Debts() {
                 Aucune dette à vérifier
               </CardContent>
             </Card>
-          ) : (
+          ) : viewMode === "grid" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {toVerifyDebts.map((debt) => (
                 <DebtCard key={debt.id} debt={debt} />
               ))}
             </div>
+          ) : (
+            <Card>
+              <CardContent className="text-center py-12 text-muted-foreground">
+                Utilisez la vue Kanban pour gérer toutes les dettes ensemble
+              </CardContent>
+            </Card>
           )}
         </TabsContent>
 

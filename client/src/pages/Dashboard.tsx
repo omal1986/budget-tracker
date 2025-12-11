@@ -86,11 +86,18 @@ export default function Dashboard() {
   const balance = summary.balance;
   const balanceTrend = balance > 0 ? "up" : balance < 0 ? "down" : "neutral";
 
-  // Data for charts avec couleurs distinctes
+  // Data for charts avec couleurs distinctes FORCÉES
+  const COLORS = {
+    green: "#10b981",  // Vert pour entrées
+    red: "#ef4444",    // Rouge pour dépenses
+    orange: "#f59e0b", // Orange pour dettes
+    blue: "#3b82f6",   // Bleu pour projections
+  };
+  
   const monthlyData = [
-    { name: "Entrées", value: summary.monthlyIncome, fill: "hsl(var(--chart-2))" }, // Vert
-    { name: "Dépenses", value: summary.monthlyExpenses, fill: "hsl(var(--chart-5))" }, // Rouge
-    { name: "Dettes", value: summary.monthlyDebtPayments, fill: "hsl(var(--chart-4))" }, // Orange
+    { name: "Entrées", value: summary.monthlyIncome, fill: COLORS.green },
+    { name: "Dépenses", value: summary.monthlyExpenses, fill: COLORS.red },
+    { name: "Dettes", value: summary.monthlyDebtPayments, fill: COLORS.orange },
   ];
 
   const comparisonData = [
@@ -198,8 +205,8 @@ export default function Dashboard() {
                 <YAxis />
                 <Tooltip formatter={(value: number) => `${value.toFixed(2)} €`} />
                 <Legend />
-                <Bar dataKey="entrées" fill="hsl(var(--chart-2))" name="Entrées" />
-                <Bar dataKey="sorties" fill="hsl(var(--chart-5))" name="Sorties" />
+                <Bar dataKey="entrées" fill={COLORS.green} name="Entrées" />
+                <Bar dataKey="sorties" fill={COLORS.red} name="Sorties" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

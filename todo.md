@@ -118,3 +118,27 @@
 - [x] Afficher visuellement la stratégie active sur la page Stratégies
 - [x] Montrer le rendu détaillé de la stratégie sélectionnée
 - [x] Ajouter un indicateur visuel "Stratégie Active" sur la carte concernée
+
+## Corrections Urgentes
+- [x] CORRIGER les graphiques noirs - forcer les couleurs
+- [x] Implémenter vues multiples pour TOUTES les pages (pas seulement dashboard)
+- [x] Créer l'import CSV bancaire avec catégorisation automatique
+
+## Vues Multiples pour Toutes les Pages
+- [x] Créer un composant réutilisable ViewSwitcher (Kanban/Liste/Grille)
+- [x] Intégrer les vues multiples dans la page Entrées
+- [x] Intégrer les vues multiples dans la page Dépenses
+- [x] Intégrer les vues multiples dans la page Dettes
+- [x] Vue Kanban avec colonnes drag-and-drop
+- [x] Vue Liste détaillée avec tri et recherche
+- [x] Vue Grille (actuelle) avec cartes
+- [ ] Filtres par catégorie, type et statut
+- [ ] Sauvegarder la préférence de vue
+
+## Import CSV Bancaire
+- [x] Créer l'interface d'upload CSV
+- [x] Parser les fichiers CSV bancaires
+- [x] Catégorisation automatique intelligente basée sur les libéllés
+- [x] Prévisualisation avant import
+- [x] Correction manuelle des catégories si nécessaire
+- [x] Import dans les entrées ou dépenses selon le signe

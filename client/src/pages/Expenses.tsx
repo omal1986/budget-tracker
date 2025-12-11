@@ -14,6 +14,7 @@ import { Plus, Pencil, Trash2, TrendingDown, Target } from "lucide-react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
+import ViewSwitcher, { ViewMode } from "@/components/ViewSwitcher";
 
 function formatCurrency(cents: number): string {
   return new Intl.NumberFormat('fr-FR', {
@@ -23,6 +24,7 @@ function formatCurrency(cents: number): string {
 }
 
 export default function Expenses() {
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<any>(null);
   
@@ -122,7 +124,9 @@ export default function Expenses() {
             Gérez vos dépenses fixes et variables
           </p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={(open) => {
+        <div className="flex items-center gap-4">
+          <ViewSwitcher currentView={viewMode} onViewChange={setViewMode} />
+          <Dialog open={isDialogOpen} onOpenChange={(open) => {
           setIsDialogOpen(open);
           if (!open) setEditingExpense(null);
         }}>
@@ -239,6 +243,7 @@ export default function Expenses() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {/* Summary Cards */}

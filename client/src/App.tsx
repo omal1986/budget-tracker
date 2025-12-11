@@ -11,6 +11,7 @@ import Expenses from "./pages/Expenses";
 import Debts from "./pages/Debts";
 import Strategies from "./pages/Strategies";
 import Export from "./pages/Export";
+import ImportCSV from "./pages/ImportCSV";
 
 function Router() {
   return (
@@ -43,6 +44,11 @@ function Router() {
       <Route path="/export">
         <DashboardLayout>
           <Export />
+        </DashboardLayout>
+      </Route>
+      <Route path="/import">
+        <DashboardLayout>
+          <ImportCSV />
         </DashboardLayout>
       </Route>
       <Route path="/404" component={NotFound} />
