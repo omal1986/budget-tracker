@@ -180,3 +180,12 @@
 - [x] Simulation d'impact (durée totale, économies d'intérêts)
 - [x] Ajustement dynamique avec curseur et impact en temps réel
 - [x] Affichage du plan de remboursement détaillé mois par mois
+
+## Transformation en PWA (Progressive Web App)
+- [x] Créer le fichier manifest.json avec métadonnées de l'app
+- [x] Générer les icônes PWA (192x192, 512x512)
+- [x] Créer le Service Worker pour le mode hors ligne
+- [x] Configurer le cache des assets statiques
+- [x] Ajouter les meta tags iOS (apple-mobile-web-app-capable, etc.)
+- [x] Configurer le splash screen pour iOS
+- [ ] Tester l'installation sur iPhone via Safari
